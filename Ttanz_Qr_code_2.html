@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code with Center Placeholder</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* Simple container */
+    .qr-container {
+      position: relative;
+      display: inline-block;
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Wrapper that holds both QR code and the center placeholder */
+    .qr-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Simple placeholder box at the center */
+    .center-placeholder {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      background-color: white;
+      border: 2px dashed #cccccc;
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 10;
+      box-shadow: 0 0 0 3px white;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+<div class="qr-container">
+  <div class="qr-wrapper">
+    <div id="qrcode"></div>
+    <!-- Simple placeholder at the center of QR code -->
+    <div class="center-placeholder">
+        <img src="/Logo_Png_Expand.png" alt="">
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // Create QR code with your data
+  new QRCode(document.getElementById("qrcode"), {
+    text: "https://titanzgroupmarketing.github.io/Landing-page/",
+    width: 200,
+    height: 200,
+    colorDark: "#000000",
+    colorLight: "#ffffff",
+  });
+</script>
+
+</body>
+</html>
